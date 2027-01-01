@@ -10,8 +10,8 @@ const register = async (payload: RegisterBody) => {
   if (!name || !email || !password) {
     throw new AppError(400, 'name, email and password are required');
   }
-  if (password.length < 6) {
-    throw new AppError(400, 'Password must be at least 6 characters');
+  if (password.length < 8) {
+    throw new AppError(400, 'Password must be at least 8 characters');
   }
   if (interests !== undefined && !Array.isArray(interests)) {
     throw new AppError(400, 'interests must be an array of strings');
