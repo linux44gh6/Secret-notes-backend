@@ -10,6 +10,11 @@ const registerSchema = z.object({
   password: z.string().min(8),
 });
 
+const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(8),
+});
+
 const validateRegister = (req: Request, res: Response, next: NextFunction) => {
   const result = registerSchema.safeParse(req.body);
   if (!result.success) {
@@ -19,8 +24,17 @@ const validateRegister = (req: Request, res: Response, next: NextFunction) => {
   next();
 };
 
+const validateLogin = (req: Request, res: Response, next: NextFunction) => {
+  const result = loginSchema.safeParse(req.body);
+  if (!result.success) {
+    return res.status(400).json({ error: result.error.format() });
+  }
+  req.body = result.data;
+  next();
+};
+
 router.post('/register', validateRegister, authController.register);
-router.post('/login', authController.login);
+router.post('/login', validateLogin, authController.login);
 router.get('/me', auth, authController.getMe);
 
 export const authRoutes=router;
